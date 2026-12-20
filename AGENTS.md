@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Guests are anonymous: the `visit_requests` table has no anon access. Guest submit and status lookup go through server functions using the service-role client; status lookup must match code AND phone. Why: guest data must never be listable from the browser.
+- Staff actions use `requireSupabaseAuth` server functions (RLS as the signed-in user). Any signed-in account is staff; sign-up is off and accounts come by invitation. Why: no separate role table is needed while access is invite-only.
+- Shared validation and business rules live in `src/lib/visits.ts` and are tested in `src/test/visits.test.ts`.

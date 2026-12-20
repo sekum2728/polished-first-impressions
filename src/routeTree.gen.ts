@@ -10,33 +10,90 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AjukanRouteImport } from './routes/ajukan'
+import { Route as CekRouteImport } from './routes/cek'
+import { Route as PetugasRouteImport } from './routes/petugas'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AjukanRoute = AjukanRouteImport.update({
+  id: '/ajukan',
+  path: '/ajukan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CekRoute = CekRouteImport.update({
+  id: '/cek',
+  path: '/cek',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PetugasRoute = PetugasRouteImport.update({
+  id: '/petugas',
+  path: '/petugas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/ajukan': typeof AjukanRoute
+  '/cek': typeof CekRoute
+  '/petugas': typeof PetugasRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/ajukan': typeof AjukanRoute
+  '/cek': typeof CekRoute
+  '/petugas': typeof PetugasRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/ajukan': typeof AjukanRoute
+  '/cek': typeof CekRoute
+  '/petugas': typeof PetugasRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/admin' | '/ajukan' | '/cek' | '/petugas' | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/admin' | '/ajukan' | '/cek' | '/petugas' | '/api/auth/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/ajukan'
+    | '/cek'
+    | '/petugas'
+    | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  AjukanRoute: typeof AjukanRoute
+  CekRoute: typeof CekRoute
+  PetugasRoute: typeof PetugasRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +105,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ajukan': {
+      id: '/ajukan'
+      path: '/ajukan'
+      fullPath: '/ajukan'
+      preLoaderRoute: typeof AjukanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cek': {
+      id: '/cek'
+      path: '/cek'
+      fullPath: '/cek'
+      preLoaderRoute: typeof CekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/petugas': {
+      id: '/petugas'
+      path: '/petugas'
+      fullPath: '/petugas'
+      preLoaderRoute: typeof PetugasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  AjukanRoute: AjukanRoute,
+  CekRoute: CekRoute,
+  PetugasRoute: PetugasRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
